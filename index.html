@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From Learning to Leading</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1F4D3A; --forest-2:#2B6650; --mist:#EEF3EA; --mist-2:#E2EADC; --marigold:#E39B2D; --marigold-ink:#8A5A0B;
+  --ink:#1E2B22; --ink-2:#4A5A4E; --muted:#6B7A6E; --line:#D7E0D2; --white:#fff; --bg:#F7F9F5;
+  --ok:#1F7A4D; --before:#B97A12; --after:#0F8A5F;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--forest);margin:0;line-height:1.2}
+h1{font-size:28px} h2{font-size:22px} h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 64px}
+.wrap.wide{max-width:1120px}
+header.top{background:var(--forest);color:#fff;padding:18px 0 22px}
+header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--marigold);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+header.top .t1{font-family:Fraunces,serif;font-size:19px;font-weight:700;line-height:1.15}
+header.top .t2{font-size:13px;opacity:.85}
+.hdr-x{display:flex;gap:6px;margin-left:auto}
+.tab{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;font-weight:700}
+.tab.on{background:#fff;color:var(--forest);border-color:#fff}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px}
+.hello{margin-top:22px}
+.hello p{margin:6px 0 0;color:var(--ink-2)}
+.progress{display:flex;align-items:center;gap:14px;margin-top:14px}
+.bar{flex:1;height:10px;background:var(--mist-2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--marigold);border-radius:99px;transition:width .4s}
+.progress b{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.sess{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sess-h{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--mist)}
+.num{width:34px;height:34px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.sess-h .k{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--marigold-ink);text-transform:uppercase}
+.sess-h h3{font-size:17px}
+.task{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid var(--line);padding:14px 16px;cursor:pointer}
+.task:hover{background:#FAFCF8}
+.task .ti{flex:1}
+.task .tn{font-weight:700}
+.task .td{font-size:14px;color:var(--muted)}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.st.done{background:#DDF0E4;color:var(--ok)}
+.st.draft{background:#FCEFD6;color:var(--marigold-ink)}
+.st.new{background:var(--mist);color:var(--ink-2)}
+.locked{padding:14px 16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--forest);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{background:var(--mist);color:var(--forest)}
+.btn.gold{background:var(--marigold);color:#2A1B02}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.back{background:none;border:0;color:var(--forest);font-weight:800;cursor:pointer;padding:16px 0 0;font-size:15px}
+.intro{color:var(--ink-2);margin:8px 0 0}
+.field{margin-top:20px}
+.field label,.field .lbl{display:block;font-weight:800;margin-bottom:4px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 8px}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,77,58,.12)}
+.list input{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:700}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.scale-q{padding:14px 0;border-top:1px solid var(--line)}
+.scale-q:first-child{border-top:0}
+.scale-q .q{font-weight:700;margin-bottom:10px}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;cursor:pointer;font-weight:800;text-align:center}
+.dot.on{background:var(--marigold);border-color:var(--marigold);color:#2A1B02}
+.dots-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.savebar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:24px 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.saved{font-size:14px;color:var(--muted)}
+.notice{background:#FCEFD6;border:1px solid #F1D29A;color:#5E3E06;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.notice.err{background:#FBE3DE;border-color:#EDB8AC;color:#7A2414}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.center{text-align:center}
+/* chart */
+.legend{display:flex;gap:18px;font-size:14px;color:var(--ink-2);margin:6px 0 10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mk{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mk.b{border:2.5px solid var(--before);background:#fff}
+.mk.a{background:var(--after)}
+.db-row{display:grid;grid-template-columns:minmax(120px,38%) 1fr 64px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--mist-2)}
+.db-row:first-of-type{border-top:0}
+.db-q{font-size:14px;color:var(--ink)}
+.db-track{position:relative;height:26px}
+.db-track .axis{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--mist-2)}
+.db-track .seg{position:absolute;top:11px;height:4px;background:#BFD4C6;border-radius:2px}
+.db-track .p{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;cursor:default}
+.db-track .p.b{border:3px solid var(--before);background:#fff}
+.db-track .p.a{background:var(--after);box-shadow:0 0 0 2px #fff}
+.db-val{font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.db-scale{display:grid;grid-template-columns:minmax(120px,38%) 1fr 64px;gap:10px;font-size:12px;color:var(--muted)}
+.db-scale div:nth-child(2){display:flex;justify-content:space-between}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:8px;z-index:9;display:none;max-width:240px}
+/* facilitator */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.tile .v{font-family:Fraunces,serif;font-size:30px;color:var(--forest);font-weight:700}
+.tile .l{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-top:0}
+td.c,th.c{text-align:center}
+tr.click{cursor:pointer} tr.click:hover td{background:#FAFCF8}
+.tick{color:var(--ok);font-weight:800} .half{color:var(--marigold-ink);font-weight:800} .none{color:#B9C4B5}
+.scroll{overflow-x:auto}
+.switch{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.switch:first-of-type{border-top:0}
+.switch .sn{flex:1;font-weight:700}
+.ans h3{margin-top:22px}
+.ans dl{margin:8px 0 0}
+.ans dt{font-weight:800;font-size:14px;color:var(--ink-2);margin-top:10px}
+.ans dd{margin:2px 0 0;white-space:pre-wrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+@media (max-width:560px){ header.top .t2{display:none} .db-row,.db-scale{grid-template-columns:1fr 54px} .db-q{grid-column:1 / -1} .db-scale div:first-child{display:none} }
+</style>
+<style>#hdr.wide{max-width:1120px} a.btn{text-decoration:none} #copybox{display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);z-index:20} #copybox textarea{min-height:70px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap" id="hdr">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 22v-8.2C12 9.6 8.9 6.5 4.7 6.5H3v1.7C3 12.4 6.1 15.5 10.3 15.5H11V22h1zM13 13.3c.4-3.6 3.4-6.3 7.1-6.3H21v.9c0 3.9-3.2 7.1-7.1 7.1H13v-1.7z"/></svg></div>
+  <div><div class="t1">From Learning to Leading</div><div class="t2">Course tasks and personal portfolio</div></div>
+</div></header>
+<main id="app"><div class="wrap"><div class="empty">Loading…</div></div></main>
+<div class="tip" id="tip"></div>
+<div id="copybox"><b>Copy this text</b> (press and hold, or Ctrl+C):<textarea readonly></textarea><div style="margin-top:8px"><button class="btn sm" onclick="this.closest('#copybox').style.display='none'">Close</button></div></div>
+<script>
+/* ---------------- Course content ---------------- */
+const SCALE_QS = [
+  "I can name my personal strengths.",
+  "I know what to do when I feel stressed.",
+  "I can ask an instructor or supervisor for help.",
+  "I can manage my time between work, study and rest.",
+  "I can ask for feedback and use it.",
+  "I can take initiative at work.",
+  "I can present an idea clearly in English.",
+  "I have a clear plan for my next steps."
+];
+const SESSIONS = [
+  { n:1, title:"Knowing My Strengths, Building Resilience", tasks:[
+    { id:"pre", name:"Before we start", desc:"A short confidence check (2 minutes)", intro:"How confident do you feel TODAY? 1 = not at all, 5 = very confident. There are no right or wrong answers. Only you and the facilitators see this.", scale:true },
+    { id:"s1_strengths", name:"My Strengths Map", desc:"Roots, trunk and branches", intro:"Your tree: what you bring with you from Nepal.", fields:[
+      { t:"list", id:"roots", n:3, label:"Roots: 3 experiences I bring", hint:"What I know how to do. Example: caring for goats, building, cooking for many people" },
+      { t:"list", id:"trunk", n:3, label:"Trunk: 3 personal strengths", hint:"What I am good at as a person. Example: patient, hard-working, good with people" },
+      { t:"list", id:"branches", n:2, label:"Branches: 2 values that guide me", hint:"What is important to me. Example: family, honesty, learning" },
+      { t:"text", id:"gift", label:"A strength my partner saw in me" } ]},
+    { id:"s1_coping", name:"My Coping Card", desc:"Two actions and one strength for a hard moment", intro:"Your pocket card for a hard moment.", fields:[
+      { t:"area", id:"situation", label:"A situation that is often hard for me here", hint:"One sentence. Example: I don't understand the instructions at work." },
+      { t:"text", id:"a1", label:"Action 1", hint:"A tool, a helpful thought, or a person to talk to" },
+      { t:"text", id:"a2", label:"Action 2" },
+      { t:"text", id:"strength", label:"A strength from my tree that helps me here" } ]},
+    { id:"s1_reflect", name:"Weekly reflection", desc:"One tool I tried this week", fields:[
+      { t:"choice", id:"tool", label:"Which tool did you try?", options:["Breathe 4-4-6","Name it","Move and reset","Ask for help","A helpful thought","Something else"] },
+      { t:"area", id:"what", label:"What happened?" },
+      { t:"area", id:"next", label:"What will you do next time?" } ]}
+  ]},
+  { n:2, title:"Taking the Lead", tasks:[
+    { id:"s2_week", name:"My Real Week", desc:"A realistic plan for time and energy", intro:"Write the main points of your weekly plan, or describe the photo of your planner.", fields:[
+      { t:"area", id:"fixed", label:"My fixed hours (work, classes, travel)" },
+      { t:"text", id:"sleep", label:"When I sleep, and how many hours" },
+      { t:"list", id:"important", n:2, label:"2 'important, not urgent' things I planned", hint:"Example: study time, call home, exercise" },
+      { t:"text", id:"joy", label:"One thing just for joy" },
+      { t:"text", id:"energy", label:"My high-energy times" },
+      { t:"area", id:"change", label:"What I changed after talking with my partner" } ]},
+    { id:"s2_action", name:"Small Action, Real Impact", desc:"One action I will take this week", intro:"Choose ONE small action that is in your control.", fields:[
+      { t:"area", id:"what", label:"What will I do?" },
+      { t:"text", id:"when", label:"When?" },
+      { t:"text", id:"who", label:"With whom?" },
+      { t:"text", id:"measure", label:"How will I know it worked?" } ]},
+    { id:"s2_result", name:"What happened with my action?", desc:"Write this after you try it", fields:[
+      { t:"choice", id:"did", label:"Did you do it?", options:["Yes","Partly","Not yet"] },
+      { t:"area", id:"what", label:"What happened?" },
+      { t:"area", id:"learn", label:"What did I learn about myself?" } ]},
+    { id:"s2_problem", name:"A problem I noticed", desc:"Preparation for Session 3", intro:"Keep your eyes open at work this week. Notice one problem: water, waste, time, tools, health of plants or animals.", fields:[
+      { t:"text", id:"where", label:"Where did you see it?" },
+      { t:"area", id:"see", label:"What exactly did you see?", hint:"Facts and numbers if you can" },
+      { t:"text", id:"who", label:"Who is affected?" } ]}
+  ]},
+  { n:3, title:"Think Like an Innovator", tasks:[
+    { id:"s3_problem", name:"Problem Hunt", desc:"One real agricultural problem, clearly described", fields:[
+      { t:"area", id:"see", label:"WHAT I see (facts, numbers)" },
+      { t:"area", id:"cost", label:"WHO is affected and HOW MUCH it costs", hint:"Money, time, health, product" },
+      { t:"list", id:"causes", n:3, label:"Possible causes (these are assumptions)" } ]},
+    { id:"s3_team", name:"Our team idea", desc:"Problem, idea, value and test", intro:"Every team member saves the team idea here.", fields:[
+      { t:"text", id:"team", label:"Team name" },
+      { t:"area", id:"problem", label:"The problem, in one clear sentence" },
+      { t:"area", id:"idea", label:"Our idea" },
+      { t:"area", id:"value", label:"The value: what will be better?" },
+      { t:"area", id:"check", label:"Feasibility: cost, resources, safety, local conditions" },
+      { t:"area", id:"test", label:"Our small test: what, where, how long, what will we count?" } ]},
+    { id:"s3_reflect", name:"After the pitch", desc:"Feedback and learning", fields:[
+      { t:"area", id:"change", label:"After the feedback, one thing I would change in our idea" },
+      { t:"area", id:"other", label:"Something I learned from another team's idea" } ]}
+  ]},
+  { n:4, title:"My Next Steps", tasks:[
+    { id:"s4_harvest", name:"My Harvest", desc:"What I gained in the training period", fields:[
+      { t:"list", id:"know", n:3, label:"Knowledge: 3 new things I know about agriculture" },
+      { t:"list", id:"skills", n:3, label:"Skills: 3 things I can do now" },
+      { t:"list", id:"exp", n:2, label:"Experience: 2 moments that changed me" },
+      { t:"text", id:"me", label:"One thing I learned about myself" } ]},
+    { id:"s4_future", name:"Future Self", desc:"One meaningful goal", fields:[
+      { t:"area", id:"letter", label:"My letter from the future (optional)", hint:"'Dear ___, I am writing to you from two years in the future…'" },
+      { t:"area", id:"goal", label:"The ONE goal that matters most to me" } ]},
+    { id:"s4_plan", name:"My 90-Day Action Plan", desc:"Goal, steps, resources, Plan B", intro:"Clear, measurable, realistic, time-bound, and yours.", fields:[
+      { t:"area", id:"goal", label:"My goal for the next 90 days" },
+      { t:"text", id:"start", label:"My 90 days start on…" },
+      { t:"text", id:"step1", label:"Step 1 (and date)", hint:"Small. The first one this week" },
+      { t:"text", id:"step2", label:"Step 2 (and date)" },
+      { t:"text", id:"step3", label:"Step 3 (and date)" },
+      { t:"area", id:"resources", label:"Resources I need, and where to get them" },
+      { t:"text", id:"barrier", label:"A possible barrier" },
+      { t:"area", id:"planb", label:"My Plan B" },
+      { t:"text", id:"progress", label:"How and when I will check my progress" },
+      { t:"list", id:"people", n:3, label:"3 people I will stay in touch with" } ]},
+    { id:"post", name:"After the course", desc:"Final confidence check and feedback", intro:"The same questions as in Session 1. How confident do you feel TODAY?", scale:true, fields:[
+      { t:"area", id:"useful", label:"What was the most useful thing in this course?" },
+      { t:"area", id:"improve", label:"What should we improve?" },
+      { t:"choice", id:"rate", label:"How would you rate the course?", options:["1","2","3","4","5"] } ]}
+  ]}
+];
+const ALL_TASKS = SESSIONS.flatMap(s => s.tasks.map(t => ({...t, session:s.n})));
+const TASK = Object.fromEntries(ALL_TASKS.map(t => [t.id, t]));
+
+
+/* ---------------- Helpers ---------------- */
+const answers = (doc, id) => (doc && doc.answers && doc.answers[id]) || null;
+const isDone = (doc, id) => !!(doc && doc.done && doc.done[id]);
+function hasContent(a){ if (!a) return false; return Object.values(a).some(v => Array.isArray(v) ? v.some(x => String(x||"").trim()) : String(v ?? "").trim()); }
+function status(doc, id){ return isDone(doc,id) ? "done" : hasContent(answers(doc,id)) ? "draft" : "new"; }
+function scaleVals(doc, id){ const a = answers(doc,id); if (!a) return null; const v = SCALE_QS.map((_,i)=> Number(a["q"+(i+1)])||0); return v.every(x=>x>=1) ? v : null; }
+function displayName(id, doc){ return (doc && doc.name) || S.names[id] || "Student"; }
+function sessionOpen(n){ return !(S.cfg.hidden && S.cfg.hidden[String(n)]); }
+
+
+function fieldHTML(f, v){
+  const hint = f.hint ? `<p class="hint">${esc(f.hint)}</p>` : "";
+  if (f.t === "text") return `<div class="field"><label for="f_${f.id}">${esc(f.label)}</label>${hint}<input type="text" id="f_${f.id}" data-f="${f.id}" value="${esc(v||"")}"></div>`;
+  if (f.t === "area") return `<div class="field"><label for="f_${f.id}">${esc(f.label)}</label>${hint}<textarea id="f_${f.id}" data-f="${f.id}">${esc(v||"")}</textarea></div>`;
+  if (f.t === "list") { const arr = Array.isArray(v) ? v : []; let h = `<div class="field list"><span class="lbl">${esc(f.label)}</span>${hint}`; for (let i=0;i<f.n;i++) h += `<input type="text" aria-label="${esc(f.label)} ${i+1}" placeholder="${i+1}." data-f="${f.id}" data-i="${i}" value="${esc(arr[i]||"")}">`; return h + `</div>`; }
+  if (f.t === "choice") return `<div class="field"><span class="lbl">${esc(f.label)}</span>${hint}<div class="chips">${f.options.map(o=>`<button type="button" class="chip ${v===o?"on":""}" data-c="${f.id}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+  return "";
+}
+
+
+/* ---------------- Confidence chart (dumbbell) ---------------- */
+function dumbbell(before, after, opts={}){
+  // before/after: arrays of 8 numbers (1-5) or null
+  const pct = v => ((v-1)/4*100).toFixed(2) + "%";
+  let h = `<div class="legend">${before?`<span><i class="mk b"></i>Before (Session 1)</span>`:""}${after?`<span><i class="mk a"></i>After (Session 4)</span>`:""}</div>`;
+  SCALE_QS.forEach((q,i)=>{
+    const b = before && before[i], a = after && after[i];
+    let track = `<div class="axis"></div>`;
+    if (b && a) track += `<div class="seg" style="left:${pct(Math.min(a,b))};width:calc(${pct(Math.max(a,b))} - ${pct(Math.min(a,b))})"></div>`;
+    if (b) track += `<span class="p b" style="left:${pct(b)}" data-tip="Before: ${fmt(b)}"></span>`;
+    if (a) track += `<span class="p a" style="left:${pct(a)}" data-tip="After: ${fmt(a)}"></span>`;
+    const val = b && a ? `${fmt(b)} → <b>${fmt(a)}</b>` : b ? fmt(b) : a ? `<b>${fmt(a)}</b>` : "–";
+    h += `<div class="db-row"><div class="db-q">${esc(q)}</div><div class="db-track" style="margin:0 8px">${track}</div><div class="db-val">${val}</div></div>`;
+  });
+  h += `<div class="db-scale"><div></div><div style="margin:0 8px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div></div></div>`;
+  if (opts.caption) h += `<p class="hint" style="margin-top:12px">${opts.caption}</p>`;
+  return h;
+}
+const fmt = v => (Math.round(v*10)/10).toString();
+const tip = document.getElementById("tip");
+document.addEventListener("mouseover", e => { const p = e.target.closest("[data-tip]"); if (!p) { tip.style.display="none"; return; } tip.textContent = p.dataset.tip; tip.style.display = "block"; });
+document.addEventListener("mousemove", e => { if (tip.style.display==="block"){ tip.style.left = (e.clientX+12)+"px"; tip.style.top = (e.clientY+12)+"px"; } });
+
+
+function renderMyResults(){
+  const pre = scaleVals(S.me,"pre"), post = scaleVals(S.me,"post");
+  let msg = !post ? "In Session 4 you will answer the same questions again, and see your change here." : "This shows how you feel about your abilities. It is not a test and not a grade.";
+  app.innerHTML = `<div class="wrap"><button class="back" id="back">← All tasks</button><div class="card"><h1>My confidence</h1><p class="intro">${pre?"Your answers to the confidence check.":"Complete 'Before we start' in Session 1 first."}</p>${pre||post?dumbbell(pre,post,{caption:msg}):""}</div></div>`;
+  document.getElementById("back").onclick = () => { S.view = "home"; render(); window.scrollTo(0,0); };
+}
+
+
+function groupAverages(){
+  const pairs = S.students.map(s => [scaleVals(s,"pre"), scaleVals(s,"post")]);
+  const avg = arrs => arrs.length ? SCALE_QS.map((_,i)=> arrs.reduce((a,v)=>a+v[i],0)/arrs.length) : null;
+  const paired = pairs.filter(p => p[0] && p[1]);
+  return { preAll: pairs.filter(p=>p[0]).map(p=>p[0]), postAll: pairs.filter(p=>p[1]).map(p=>p[1]), paired,
+    pairedBefore: avg(paired.map(p=>p[0])), pairedAfter: avg(paired.map(p=>p[1])), preAvg: avg(pairs.filter(p=>p[0]).map(p=>p[0])) };
+}
+
+
+function toCSV(st){
+  const cols = [["name","Name"],["joined","Joined"]];
+  for (const t of ALL_TASKS){
+    cols.push([t.id+".done", t.name+" – done"]);
+    if (t.scale) SCALE_QS.forEach((q,i)=>cols.push([t.id+".q"+(i+1), t.name+" – Q"+(i+1)+": "+q]));
+    (t.fields||[]).forEach(f => cols.push([t.id+"."+f.id, t.name+" – "+f.label]));
+  }
+  const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const rows = [cols.map(c=>q(c[1])).join(",")];
+  for (const s of st){
+    rows.push(cols.map(([k])=>{
+      if (k==="name") return q(displayName(s.id,s));
+      if (k==="joined") return q(s.joinedAt?new Date(s.joinedAt).toISOString().slice(0,10):"");
+      const [tid, fid] = k.split("."); if (fid==="done") return q(isDone(s,tid)?"yes":"");
+      const v = (answers(s,tid)||{})[fid]; return q(Array.isArray(v)? v.filter(Boolean).join(" | ") : v);
+    }).join(","));
+  }
+  return rows.join("\n");
+}
+
+
+function renderStudent(id){
+  const s = S.students.find(x=>x.id===id);
+  if (!s) { S.detail = null; return renderFac(); }
+  let h = `<div class="wrap"><button class="back" id="back">← All students</button><div class="card ans"><h1>${esc(displayName(s.id,s))}</h1><p class="hint" style="margin-top:6px">Joined ${s.joinedAt?new Date(s.joinedAt).toLocaleDateString():"–"} · ${ALL_TASKS.filter(t=>isDone(s,t.id)).length} of ${ALL_TASKS.length} tasks done</p>`;
+  const pre = scaleVals(s,"pre"), post = scaleVals(s,"post");
+  if (pre || post) h += `<h3>Confidence</h3>` + dumbbell(pre, post);
+  for (const se of SESSIONS){
+    h += `<h3>Session ${se.n}: ${esc(se.title)}</h3>`;
+    for (const t of se.tasks){
+      if (!t.fields) continue;
+      const a = answers(s,t.id), stt = status(s,t.id);
+      h += `<div style="margin-top:12px"><b>${esc(t.name)}</b> <span class="st ${stt}">${{done:"Done",draft:"Started",new:"Not started"}[stt]}</span>`;
+      if (hasContent(a)) { h += `<dl>`; for (const f of t.fields){ const v = a[f.id]; const txt = Array.isArray(v) ? v.filter(x=>String(x||"").trim()).map((x,i)=>`${i+1}. ${x}`).join("\n") : v; if (String(txt||"").trim()) h += `<dt>${esc(f.label)}</dt><dd>${esc(txt)}</dd>`; } h += `</dl>`; }
+      h += `</div>`;
+    }
+  }
+  h += `</div></div>`;
+  app.innerHTML = h;
+  document.getElementById("back").onclick = () => { S.detail = null; render(); window.scrollTo(0,0); };
+}
+
+
+/* ---------------- State ---------------- */
+const EXEC_URL = "https://script.google.com/macros/s/AKfycbzMWvikK6wV_vQvyInZf69kE1oJbytfdip4ANvLh-ofjidG1nTqjGQ_Pc8H_8p_-ix1/exec";
+const BASE = location.origin + location.pathname;
+const P = Object.fromEntries(new URLSearchParams(location.search));
+const S = { role:null, key:P.k||null, token:P.id||null, join:P.j||null, joinUrl:"", joinOpen:true, myLink:"", me:null, cfg:{hidden:{}}, view:"home", task:null, draft:null,
+  students:[], studentsLoaded:false, names:{}, detail:null, note:"", viewUrl:"", sheetUrl:"" };
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(fn, ...args){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const r = await fetch(EXEC_URL, { method: "POST", body: JSON.stringify({ fn, args }), headers: { "Content-Type": "text/plain;charset=utf-8" }, credentials: "omit", redirect: "follow", signal: ctl.signal });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "ERROR");
+    return j.data;
+  } finally { clearTimeout(t); }
+}
+window.addEventListener("error", e => { const a = document.getElementById("app"); if (a && /Loading/.test(a.textContent)) a.innerHTML = '<div class="wrap"><div class="notice err">Page error: ' + String(e.message).replace(/</g,"&lt;") + '</div></div>'; });
+
+/* one save at a time */
+let writeChain = Promise.resolve();
+function readable(t, d){
+  const out = [];
+  if (t.scale) SCALE_QS.forEach((q,i)=>{ if (d["q"+(i+1)]) out.push(`Q${i+1} ${q}: ${d["q"+(i+1)]}`); });
+  (t.fields||[]).forEach(f => { const v = d[f.id]; const txt = Array.isArray(v) ? v.filter(x=>String(x||"").trim()).join("; ") : v; if (String(txt||"").trim()) out.push(`${f.label}: ${txt}`); });
+  return out.join("\n");
+}
+function saveTask(id, data, markDone){
+  const t = TASK[id], copy = JSON.parse(JSON.stringify(data));
+  S.me.answers[id] = copy;
+  if (markDone) S.me.done[id] = Date.now();
+  writeChain = writeChain.then(() => api("saveTask", S.token, id, JSON.stringify(copy), readable(t, copy), t.name, t.session, !!markDone)
+    .then(() => { if (S.note) { S.note = ""; showNote(); } setSaved(markDone ? "Saved ✓" : "Saved"); })
+    .catch(e => { console.warn(e); S.note = "Could not save. Check your internet connection and try again."; setSaved("Not saved"); showNote(); }));
+  return writeChain;
+}
+function setSaved(t){ const el = document.getElementById("saved"); if (el) el.textContent = t; }
+function showNote(){ const el = document.getElementById("note"); if (el) { el.textContent = S.note; el.style.display = S.note ? "block" : "none"; } }
+
+/* ---------------- Rendering ---------------- */
+function render(){
+  document.getElementById("hdr").classList.toggle("wide", !!S.role);
+  if (S.role) return renderFac();
+  if (S.view === "task") return renderTask();
+  if (S.view === "results") return renderMyResults();
+  renderHome();
+}
+function message(title, body){ app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:28px"><h1>${esc(title)}</h1><p class="intro">${body}</p></div></div>`; }
+
+function renderHome(){
+  const me = S.me, total = ALL_TASKS.length, done = ALL_TASKS.filter(t => isDone(me,t.id)).length;
+  const pre = scaleVals(me,"pre");
+  let html = `<div class="wrap"><div class="hello"><h1>Hello, ${esc(me.name)}</h1><p>Your tasks for each meeting. Tap a task to open it. Your work is saved automatically.</p>
+    <div class="progress"><div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div><b>${done} of ${total} done</b></div>
+    <p class="hint" style="margin-top:10px">Keep this link private. It is your personal link.</p></div>`;
+  if (S.myLink) html += `<div class="card" style="border-color:#F1D29A;background:#FFF8EA"><b>Save your personal link</b><p class="hint" style="margin:4px 0 8px">Add it to your bookmarks or send it to yourself on WhatsApp. If you lose it, open the course link again and log in with your name and PIN.</p><input type="text" readonly value="${esc(S.myLink)}" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn sm" data-copy="${esc(S.myLink)}">Copy</button><a class="btn alt sm" target="_blank" rel="noopener" href="https:\/\/wa.me/?text=${encodeURIComponent("My course link: " + S.myLink)}">Send to myself on WhatsApp</a></div></div>`;
+  html += `<div class="notice err" id="note" style="display:${S.note?"block":"none"}">${esc(S.note)}</div>`;
+  if (pre) html += `<div style="margin-top:14px"><button class="btn alt sm" id="myres">See my confidence results</button></div>`;
+  for (const s of SESSIONS){
+    html += `<section class="sess"><div class="sess-h"><div class="num">${s.n}</div><div><div class="k">Session ${s.n}</div><h3>${esc(s.title)}</h3></div></div>`;
+    if (!sessionOpen(s.n)) html += `<div class="locked">These tasks will open when we reach this meeting.</div>`;
+    else for (const t of s.tasks){
+      const st = status(me,t.id), lbl = {done:"Done", draft:"Started", new:"To do"}[st];
+      html += `<button class="task" data-task="${t.id}"><div class="ti"><div class="tn">${esc(t.name)}</div><div class="td">${esc(t.desc)}</div></div><span class="st ${st}">${lbl}</span></button>`;
+    }
+    html += `</section>`;
+  }
+  app.innerHTML = html + `</div>`;
+  app.querySelectorAll("[data-task]").forEach(b => b.onclick = () => openTask(b.dataset.task));
+  const r = document.getElementById("myres"); if (r) r.onclick = () => { S.view = "results"; render(); window.scrollTo(0,0); };
+  app.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy, b));
+}
+
+function openTask(id){
+  S.task = TASK[id]; S.view = "task";
+  S.draft = JSON.parse(JSON.stringify(answers(S.me,id) || {}));
+  render(); window.scrollTo(0,0);
+}
+
+function renderTask(){
+  const t = S.task, d = S.draft, done = isDone(S.me,t.id);
+  let html = `<div class="wrap"><button class="back" id="back">← All tasks</button>
+    <div class="card"><div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--marigold-ink);text-transform:uppercase">Session ${t.session}</div><h1 style="margin-top:4px">${esc(t.name)}</h1>${t.intro?`<p class="intro">${esc(t.intro)}</p>`:""}`;
+  if (t.scale){
+    html += `<div style="margin-top:12px">`;
+    SCALE_QS.forEach((q,i)=>{ const k="q"+(i+1), v=Number(d[k])||0;
+      html += `<div class="scale-q"><div class="q">${i+1}. ${esc(q)}</div><div class="dots" role="radiogroup" aria-label="${esc(q)}">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${v===n}" class="dot ${v===n?"on":""}" data-s="${k}" data-v="${n}">${n}</button>`).join("")}</div><div class="dots-lbl"><span>Not at all</span><span>Very confident</span></div></div>`; });
+    html += `</div>`;
+  }
+  (t.fields||[]).forEach(f => html += fieldHTML(f, d[f.id]));
+  html += `</div><div class="notice err" id="note" style="display:${S.note?"block":"none"}">${esc(S.note)}</div>`;
+  html += `<div class="savebar"><button class="btn gold" id="done">${done?"Save changes":"Mark as done"}</button><span class="saved" id="saved">${done?"Done ✓ You can still edit":"Saved automatically as you type"}</span></div></div>`;
+  app.innerHTML = html;
+
+  document.getElementById("back").onclick = () => { flush(); S.view = "home"; render(); window.scrollTo(0,0); };
+  app.querySelectorAll("[data-f]").forEach(el => el.addEventListener("input", () => {
+    const id = el.dataset.f;
+    if (el.dataset.i !== undefined){ const arr = Array.isArray(d[id]) ? d[id].slice() : []; arr[Number(el.dataset.i)] = el.value; d[id] = arr; }
+    else d[id] = el.value;
+    schedule();
+  }));
+  app.querySelectorAll("[data-c]").forEach(el => el.onclick = () => { const id = el.dataset.c; d[id] = d[id] === el.dataset.v ? "" : el.dataset.v; app.querySelectorAll(`[data-c="${id}"]`).forEach(x=>x.classList.toggle("on", x.dataset.v === d[id])); schedule(true); });
+  app.querySelectorAll("[data-s]").forEach(el => el.onclick = () => { const k = el.dataset.s; d[k] = Number(el.dataset.v); app.querySelectorAll(`[data-s="${k}"]`).forEach(x=>{ const on = Number(x.dataset.v)===d[k]; x.classList.toggle("on",on); x.setAttribute("aria-checked",on); }); schedule(true); });
+  document.getElementById("done").onclick = async () => {
+    if (t.scale && SCALE_QS.some((_,i)=>!(Number(d["q"+(i+1)])>=1))) { setSaved("Please answer all 8 questions"); return; }
+    if (!hasContent(d)) { setSaved("Please write something first"); return; }
+    clearTimeout(debounce); dirty = false; setSaved("Saving…");
+    const btn = document.getElementById("done"); btn.disabled = true;
+    await saveTask(t.id, d, true);
+    btn.disabled = false;
+    if (S.note) return;
+    S.view = (t.id === "post" || t.id === "pre") ? "results" : "home"; render(); window.scrollTo(0,0);
+  };
+}
+let debounce, dirty = false;
+function schedule(now){ dirty = true; setSaved("Saving…"); clearTimeout(debounce); debounce = setTimeout(flush, now ? 500 : 2000); }
+function flush(){ clearTimeout(debounce); if (!dirty || !S.task) return; dirty = false; saveTask(S.task.id, S.draft, false); }
+window.addEventListener("pagehide", flush);
+
+/* ---------------- Facilitator / manager ---------------- */
+async function loadAll(){
+  try {
+    const r = await api("getAll", S.key);
+    S.role = r.role; S.students = r.students; S.cfg.hidden = r.hidden || {}; S.viewUrl = r.viewKey ? BASE + "?k=" + r.viewKey : ""; S.sheetUrl = r.sheetUrl || ""; S.joinUrl = r.joinKey ? BASE + "?j=" + r.joinKey : ""; S.joinOpen = r.joinOpen !== false;
+    S.studentsLoaded = true; S.note = "";
+  } catch(e){ S.note = "Could not load the data. Check your connection and press Refresh."; }
+  render();
+}
+function copyText(text, btn){
+  const done = () => { const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent = o, 1800); };
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try { ok = document.execCommand("copy"); } catch(e){} ta.remove(); if (ok) done(); else window.promptBox(text); };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+}
+window.promptBox = function(text){
+  const box = document.getElementById("copybox"); box.style.display = "block";
+  const inp = box.querySelector("textarea"); inp.value = text; inp.focus(); inp.select();
+};
+const waMsg = (name, link) => `Hello ${name}! This is your personal link for the course "From Learning to Leading". Open it to see your tasks. Please do not share it: ${link}`;
+
+function renderFac(){
+  if (S.detail) return renderStudent(S.detail);
+  const admin = S.role === "admin";
+  const st = S.students.slice().sort((a,b)=> displayName(a.id,a).localeCompare(displayName(b.id,b)));
+  const g = groupAverages(), total = ALL_TASKS.length;
+  const avgDone = st.length ? Math.round(st.reduce((a,s)=>a+ALL_TASKS.filter(t=>isDone(s,t.id)).length,0)/st.length) : 0;
+  let h = `<div class="wrap wide"><div class="hello row"><div><h1>${admin?"Facilitator view":"Manager view"}</h1><p>${admin?"Send the course link to your students and follow their progress.":"Follow the students' progress. Read only."}</p></div><span class="spacer"></span><button class="btn alt sm" id="refresh">Refresh</button></div>`;
+  if (S.note) h += `<div class="notice">${esc(S.note)}</div>`;
+  h += `<div class="tiles">
+    <div class="tile"><div class="v">${st.length}</div><div class="l">students</div></div>
+    <div class="tile"><div class="v">${g.preAll.length}</div><div class="l">completed 'Before we start'</div></div>
+    <div class="tile"><div class="v">${g.postAll.length}</div><div class="l">completed 'After the course'</div></div>
+    <div class="tile"><div class="v">${avgDone}<span style="font-size:16px;color:var(--muted)"> / ${total}</span></div><div class="l">tasks done, on average</div></div></div>`;
+
+  if (admin && S.joinUrl){
+    h += `<div class="card"><h2>Course link for students</h2><p class="hint" style="margin-top:6px">Send this one link to all students (for example to the WhatsApp group). Each student signs up with their name and a 4-digit PIN, and gets their own tasks. If they lose their link, they open this link again and log in.</p>
+      <div class="row"><button class="btn sm" data-copy="${esc(S.joinUrl)}">Copy course link</button><a class="btn alt sm" target="_blank" rel="noopener" href="https:\/\/wa.me/?text=${encodeURIComponent("Welcome to the course From Learning to Leading! Open this link and sign up with your name: " + S.joinUrl)}">Send on WhatsApp</a><span class="spacer"></span><span class="st ${S.joinOpen?"done":"new"}">${S.joinOpen?"Sign-up open":"Sign-up closed"}</span><button class="btn alt sm" id="jointoggle">${S.joinOpen?"Close sign-up":"Open sign-up"}</button></div></div>`;
+  }
+  if (admin){
+    h += `<div class="card"><h2>Add students yourself (optional)</h2><p class="hint" style="margin-top:6px">Only if a student cannot sign up alone. One name per line. Send each one the personal link from the table below.</p>
+      <textarea id="newnames" placeholder="Ram Thapa&#10;Sita Gurung"></textarea><div style="margin-top:10px"><button class="btn" id="add">Add students</button></div></div>`;
+  }
+
+  h += `<div class="card"><div class="row"><h2>Students</h2><span class="spacer"></span><button class="btn alt sm" id="csv">Copy all answers (CSV)</button>${S.sheetUrl&&admin?`<a class="btn alt sm" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">Open Google Sheet</a>`:""}</div>`;
+  if (!S.studentsLoaded) h += `<div class="empty">Loading…</div>`;
+  else if (!st.length) h += `<div class="empty">${admin?"No students yet. Send the course link above, and students appear here when they sign up.":"No students yet."}</div>`;
+  else {
+    h += `<div class="scroll"><table><thead><tr><th>Name</th>${SESSIONS.map(s=>`<th class="c">S${s.n}</th>`).join("")}<th class="c">Before</th><th class="c">After</th><th>Last active</th>${admin?"<th>Personal link</th>":""}</tr></thead><tbody>`;
+    for (const s of st){
+      const cells = SESSIONS.map(se => { const ids = se.tasks.filter(t=>!t.scale).map(t=>t.id); const d = ids.filter(id=>isDone(s,id)).length;
+        return `<td class="c"><span class="${d===ids.length?"tick":d?"half":"none"}">${d}/${ids.length}</span></td>`; }).join("");
+      const mark = id => isDone(s,id) ? `<span class="tick">✓</span>` : `<span class="none">–</span>`;
+      const lnk = BASE + "?id=" + s.id; const link = admin ? `<td class="nolink" style="white-space:nowrap"><button class="btn alt sm" data-copy="${esc(lnk)}">Copy</button> <a class="btn alt sm" target="_blank" rel="noopener" href="https:\/\/wa.me/?text=${encodeURIComponent(waMsg(displayName(s.id,s), lnk))}">WhatsApp</a></td>` : "";
+      h += `<tr class="click" data-st="${esc(s.id)}"><td><b>${esc(displayName(s.id,s))}</b></td>${cells}<td class="c">${mark("pre")}</td><td class="c">${mark("post")}</td><td>${s.updatedAt?new Date(s.updatedAt).toLocaleDateString():"–"}</td>${link}</tr>`;
+    }
+    h += `</tbody></table></div>`;
+  }
+  h += `</div>`;
+
+  h += `<div class="card"><h2>Group confidence: before and after</h2>`;
+  if (g.paired.length) h += `<p class="hint" style="margin-top:6px">Average self-rating (1–5) of the ${g.paired.length} student${g.paired.length>1?"s":""} who answered both checks.</p>` + dumbbell(g.pairedBefore, g.pairedAfter, {caption:"Self-reported confidence. Use it to understand change in how students rate themselves and to improve the course, not as a clinical measure or proof of lasting behavior change."});
+  else if (g.preAvg) h += `<p class="hint" style="margin-top:6px">Average 'Before' rating of ${g.preAll.length} student${g.preAll.length>1?"s":""}. The 'After' ratings appear once students complete the final check in Session 4.</p>` + dumbbell(g.preAvg, null);
+  else h += `<div class="empty">No confidence checks yet.</div>`;
+  h += `</div>`;
+
+  h += `<div class="card"><h2>Open sessions</h2><p class="hint" style="margin-top:6px">Students see tasks only for open sessions.</p>`;
+  for (const s of SESSIONS){ const open = sessionOpen(s.n);
+    h += `<div class="switch"><span class="sn">Session ${s.n}: ${esc(s.title)}</span>${admin?`<button class="btn sm ${open?"":"alt"}" data-open="${s.n}">${open?"Open ✓":"Closed"}</button>`:`<span class="st ${open?"done":"new"}">${open?"Open":"Closed"}</span>`}</div>`; }
+  h += `</div>`;
+
+  if (admin && S.viewUrl) h += `<div class="card"><h2>Manager link</h2><p class="hint" style="margin-top:6px">Send this link to a manager. They can see all progress and answers, but cannot add students, change sessions or see the students' personal links.</p><div class="row"><button class="btn sm" data-copy="${esc(S.viewUrl)}">Copy manager link</button></div></div>`;
+  h += `</div>`;
+  app.innerHTML = h;
+
+  document.getElementById("refresh").onclick = () => { S.studentsLoaded = false; render(); loadAll(); };
+  app.querySelectorAll("[data-st]").forEach(r => r.onclick = e => { if (e.target.closest(".nolink")) return; S.detail = r.dataset.st; render(); window.scrollTo(0,0); });
+  app.querySelectorAll("[data-copy]").forEach(b => b.onclick = e => { e.stopPropagation(); copyText(b.dataset.copy, b); });
+  app.querySelectorAll("[data-open]").forEach(b => b.onclick = async () => {
+    const n = b.dataset.open, hidden = {...(S.cfg.hidden||{})}; hidden[n] = sessionOpen(Number(n)); b.disabled = true;
+    try { S.cfg.hidden = await api("setHidden", S.key, hidden); } catch(e){ S.note = "Could not change the session setting."; }
+    render();
+  });
+  const add = document.getElementById("add"); if (add) add.onclick = async () => {
+    const names = document.getElementById("newnames").value.split("\n").map(x=>x.trim()).filter(Boolean);
+    if (!names.length) return;
+    add.disabled = true; add.textContent = "Adding…";
+    try { const r = await api("addStudents", S.key, names); S.students = r.students; S.note = ""; } catch(e){ S.note = "Could not add students."; }
+    render();
+  };
+  const cb = document.getElementById("csv"); if (cb) cb.onclick = () => copyText(toCSV(st), cb);
+  const jt = document.getElementById("jointoggle"); if (jt) jt.onclick = async () => {
+    jt.disabled = true;
+    try { S.joinOpen = await api("setJoinOpen", S.key, !S.joinOpen); } catch(e){ S.note = "Could not change sign-up."; }
+    render();
+  };
+}
+
+
+/* ---------------- Join (self sign-up) ---------------- */
+const ERR = { NAME:"Please write your full name.", PIN:"The PIN must be 4 digits.", TAKEN:"This name is already signed up. If it is you, use 'I already signed up'. If not, add your family name.",
+  WRONG_PIN:"Wrong PIN. Try again, or ask your facilitator.", NO_NAME:"We did not find this name. Check the spelling, or sign up first.", WAIT:"Too many tries. Please wait an hour or ask your facilitator.",
+  CLOSED:"Sign-up is closed. Please ask your facilitator.", BAD_LINK:"This link does not work. Please ask your facilitator for the course link.", FULL:"The course is full. Please ask your facilitator." };
+const errText = e => { const m = String(e && e.message || e || ""); const k = Object.keys(ERR).find(k => new RegExp("\\b" + k + "\\b").test(m)); return k ? ERR[k] : "Something went wrong. Check your internet connection and try again."; };
+function renderJoin(mode, closed){
+  const isNew = mode !== "login" && !closed;
+  app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:28px">
+    <h1>${isNew ? "Welcome to the course!" : "Welcome back!"}</h1>
+    <p class="intro">${isNew ? "Sign up once. Then you will see your tasks for every meeting, and everything you write is saved." : "Write the name and PIN you used when you signed up."}</p>
+    ${closed ? `<div class="notice" style="margin-top:12px">Sign-up is closed. If you already signed up, log in here.</div>` : `<div class="chips" style="margin-top:16px"><button class="chip ${isNew?"on":""}" data-mode="new">I am new</button><button class="chip ${isNew?"":"on"}" data-mode="login">I already signed up</button></div>`}
+    <div class="field"><label for="jn">Your full name</label><p class="hint">First name and family name, in English letters.</p><input type="text" id="jn" maxlength="60" autocomplete="name"></div>
+    <div class="field"><label for="jp">${isNew ? "Choose a 4-digit PIN" : "Your 4-digit PIN"}</label>${isNew?`<p class="hint">You need it if you lose your link. Remember it!</p>`:""}<input type="text" id="jp" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:160px;letter-spacing:.3em;font-weight:800"></div>
+    <div style="margin-top:18px"><button class="btn" id="jgo">${isNew ? "Sign up" : "Log in"}</button></div>
+    <div class="notice err" id="jerr" style="display:none"></div></div></div>`;
+  app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => renderJoin(b.dataset.mode));
+  const nm = document.getElementById("jn"), pn = document.getElementById("jp"), go = document.getElementById("jgo"), er = document.getElementById("jerr");
+  pn.addEventListener("input", () => { pn.value = pn.value.replace(/\D/g, "").slice(0, 4); });
+  nm.focus();
+  const submit = async () => {
+    const name = nm.value.trim(), pin = pn.value.trim();
+    er.style.display = "none";
+    if (name.length < 2) { er.textContent = ERR.NAME; er.style.display = "block"; return; }
+    if (!/^\d{4}$/.test(pin)) { er.textContent = ERR.PIN; er.style.display = "block"; return; }
+    go.disabled = true; go.textContent = isNew ? "Signing up…" : "Logging in…";
+    try {
+      const r = await api(isNew ? "register" : "login", S.join, name, pin);
+      S.token = r.token; S.myLink = BASE + "?id=" + r.token;
+      const me = await api("getStudent", S.token);
+      S.me = me; S.cfg.hidden = me.hidden || {}; S.view = "home"; render(); window.scrollTo(0,0);
+    } catch(e){ er.textContent = errText(e); er.style.display = "block"; go.disabled = false; go.textContent = isNew ? "Sign up" : "Log in"; }
+  };
+  go.onclick = submit; pn.onkeydown = e => { if (e.key === "Enter") submit(); };
+}
+
+/* ---------------- Boot ---------------- */
+(async function boot(){
+  if (S.key){
+    S.role = "pending"; render = (orig => () => { if (S.role === "pending") { app.innerHTML = `<div class="wrap"><div class="empty">Loading…</div></div>`; return; } orig(); })(render);
+    try { const r = await api("getAll", S.key); S.role = r.role; S.students = r.students; S.cfg.hidden = r.hidden||{}; S.viewUrl = r.viewKey ? BASE + "?k=" + r.viewKey : ""; S.sheetUrl = r.sheetUrl||""; S.joinUrl = r.joinKey ? BASE + "?j=" + r.joinKey : ""; S.joinOpen = r.joinOpen !== false; S.studentsLoaded = true; render(); }
+    catch(e){ S.role = null; message("This link does not work", "Please check that you copied the full link."); }
+    return;
+  }
+  if (S.join){
+    try {
+      const info = await api("joinInfo", S.join);
+      if (!info.ok && info.reason !== "CLOSED") return message("Link not found", ERR.BAD_LINK);
+      renderJoin(info.ok ? "new" : "login", !info.ok);
+    } catch(e){ message("Something went wrong", "Check your internet connection and open the link again."); }
+    return;
+  }
+  if (S.token){
+    try {
+      const me = await api("getStudent", S.token);
+      if (!me) return message("Link not found", "This personal link does not work. Please ask your facilitator for your link.");
+      S.me = me; S.cfg.hidden = me.hidden || {}; render();
+    } catch(e){ message("Something went wrong", "Could not load your tasks. Check your internet connection and open the link again."); }
+    return;
+  }
+  try {
+    const st = await api("status");
+    if (st.setup) return message("Welcome", "Please open the personal link you received from your facilitator.");
+    app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:28px"><h1>First-time setup</h1><p class="intro">This creates the course tables in your Google Sheet and two links: one for you (facilitator) and one for a manager.</p><div style="margin-top:16px"><button class="btn" id="setup">Set up the course</button></div></div></div>`;
+    document.getElementById("setup").onclick = async (e) => {
+      e.target.disabled = true; e.target.textContent = "Setting up…";
+      try {
+        const r0 = await api("init"); const r = { adminUrl: BASE + "?k=" + r0.adminKey, viewUrl: BASE + "?k=" + r0.viewKey };
+        app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:28px"><h1>Ready!</h1>
+          <p class="intro"><b>Save these links now.</b> Anyone with the facilitator link can manage the course. Open the facilitator view to get the course link for students.</p>
+          <div class="field"><span class="lbl">Facilitator link (for you)</span><input type="text" readonly value="${esc(r.adminUrl)}" onclick="this.select()"><div style="margin-top:8px"><a class="btn sm" href="${esc(r.adminUrl)}">Open facilitator view</a></div></div>
+          <div class="field"><span class="lbl">Manager link (read only)</span><input type="text" readonly value="${esc(r.viewUrl)}" onclick="this.select()"></div></div></div>`;
+      } catch(err){ message("Setup failed", esc(err && err.message || "Please try again.")); }
+    };
+  } catch(e){ message("Something went wrong", "Please reload the page."); }
+})();
+
+</script>
+</body>
+</html>
